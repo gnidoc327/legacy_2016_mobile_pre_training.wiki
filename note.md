@@ -2,7 +2,7 @@
 https://github.com/kimhs327/mobile_pre_training
 
 ### ppt
-http://www.slideshare.net/HanSungKim4/1-67911133
+사전교육 1일차 : http://www.slideshare.net/HanSungKim4/1-67911133
 
 ### wiki(notice)
 https://github.com/kimhs327/mobile_pre_training/wiki
