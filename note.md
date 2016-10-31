@@ -1,11 +1,20 @@
-사전교육 code(교육간 질문)
+### 사전교육 code(교육간 질문)
 https://github.com/kimhs327/mobile_pre_training
 
-ppt
+### ppt
 
 
-wiki(notice)
+### wiki(notice)
 https://github.com/kimhs327/mobile_pre_training/wiki
 
-질의응답(행사관련)
+### 질의응답(행사관련)
 https://github.com/kimhs327/mobile_pre_training/wiki/Q&A
+
+---
+### 다운로드 링크
+
+JDK 8
+http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+
+Android Studio
+https://developer.android.com/studio/index.html?hl=ko
