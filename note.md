@@ -3,7 +3,8 @@ https://github.com/kimhs327/mobile_pre_training
 
 ### ppt
 사전교육 1일차 : http://www.slideshare.net/HanSungKim4/1-67911133 <br>
-사전교육 2일차 : http://www.slideshare.net/HanSungKim4/2-67982499
+사전교육 2일차 : http://www.slideshare.net/HanSungKim4/2-67982499 <br>
+사전교육 3일차 : http://www.slideshare.net/HanSungKim4/3-68041869
 
 ### wiki(notice)
 https://github.com/kimhs327/mobile_pre_training/wiki
