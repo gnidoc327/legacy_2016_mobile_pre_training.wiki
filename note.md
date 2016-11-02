@@ -11,6 +11,9 @@ https://github.com/kimhs327/mobile_pre_training/wiki
 ### 질의응답(행사관련)
 https://github.com/kimhs327/mobile_pre_training/wiki/Q&A
 
+### 구글 안드로이드 참고문서(레퍼런스)
+https://developer.android.com/reference/android/package-summary.html
+
 ---
 ### 다운로드 링크
 
