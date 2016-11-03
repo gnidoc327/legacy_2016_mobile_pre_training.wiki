@@ -26,3 +26,12 @@ https://developer.android.com/studio/index.html?hl=ko
 
 Git
 https://git-scm.com/
+
+Kakao Developers
+https://developers.kakao.com/
+
+Daum Developers
+https://developers.daum.net/
+
+RestTemplate
+http://projects.spring.io/spring-android/
