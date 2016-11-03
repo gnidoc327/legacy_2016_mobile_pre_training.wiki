@@ -7,39 +7,34 @@ Intent intent = new Intent(Intent.ACTION_SEND);
             return;
         }
 
-        List<Intent> shareIntentList = new ArrayList<Intent>();
+        List<Intent> shareIntentList = new ArrayList<>();
+
+        Uri uri = Uri.parse("file://"+Environment.getExternalStorageDirectory().toString()+ "/bandi_temp/10.jpg");
+        intent.putExtra(Intent.EXTRA_STREAM,  uri);
 
         for (ResolveInfo info : resInfo) {
             Intent shareIntent = (Intent) intent.clone();
 
             if (info.activityInfo.packageName.toLowerCase().equals("com.facebook.katana")) {
                 //facebook
-                shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, "http://www.google.com");
-//                shareIntent.setType("image/jpg");
-//                shareIntent.putExtra(Intent.EXTRA_STREAM,  Uri.parse("file:///"+mImagePath));
-            } else {
-                shareIntent.setType("image/*");
+                ComponentName componentName = new ComponentName(info.activityInfo.applicationInfo.packageName, info.activityInfo.name);
                 shareIntent.putExtra(Intent.EXTRA_SUBJECT, "제목");
                 shareIntent.putExtra(Intent.EXTRA_TEXT, "구글 http://www.google.com #");
-
-                Cursor cursor = getContentResolver().query( MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-                        null, "_data = '" + Environment.getExternalStorageDirectory().getPath()+ "/bandi_temp/10.jpg'", null, null );
-                cursor.moveToNext();
-                int id = cursor.getInt( cursor.getColumnIndex( "_id" ) );
-                Uri uri = ContentUris.withAppendedId( MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id );
-
-                cursor.close();
-
-                shareIntent.putExtra(Intent.EXTRA_STREAM,  uri);
+                shareIntent.setComponent(componentName);
+                shareIntent.setPackage(info.activityInfo.packageName);
+                shareIntentList.add(shareIntent);
+            } else if(info.activityInfo.packageName.toLowerCase().equals("com.kakao.talk")) {
+                ComponentName componentName = new ComponentName(info.activityInfo.applicationInfo.packageName, info.activityInfo.name);
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, "제목");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, "구글 http://www.google.com #");
+                shareIntent.setComponent(componentName);
+                shareIntent.setPackage(info.activityInfo.packageName);
+                shareIntentList.add(shareIntent);
             }
-            shareIntent.setPackage(info.activityInfo.packageName);
-            shareIntentList.add(shareIntent);
         }
-
-        intent.putExtra(Intent.EXTRA_SUBJECT, "noyeah");
-        intent.putExtra(Intent.EXTRA_TEXT, "공유하자!");
-        Intent chooserIntent = Intent.createChooser(intent, "SNS에 공유하기");
+        
+        Intent chooserIntent = Intent.createChooser(shareIntentList.remove(0), "SNS에 공유하기");
+        chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, shareIntentList.toArray(new Parcelable[]{}));
         startActivity(chooserIntent);
 ```
 
@@ -49,7 +44,8 @@ if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_ST
                 PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
         }
-
+```
+```
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         switch (requestCode){
